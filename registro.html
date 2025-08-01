@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Robô Aviator - Registro</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      animation: flashBg 1.8s infinite alternate;
+    }
+    @keyframes flashBg {
+      0% { background-color: #111827; }
+      100% { background-color: #1f2937; }
+    }
+    @keyframes pulseBtn {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.05); opacity: 0.9; }
+    }
+    @keyframes swingImg {
+      0%, 100% { transform: rotate(-1deg); }
+      50% { transform: rotate(1deg); }
+    }
+    .pulse {
+      animation: pulseBtn 1.2s infinite;
+    }
+    .swing {
+      animation: swingImg 3s infinite ease-in-out;
+    }
+  </style>
+</head>
+<body class="flex flex-col items-center justify-center min-h-screen p-4 text-white">
+  <div class="max-w-xl w-full space-y-6 text-center">
+    <a href="https://media1.placard.co.mz/redirect.aspx?pid=5413&bid=1690" target="_blank">
+      <img src="https://i.postimg.cc/nzpZXJmf/Hitube-Poz-LGNu-Yk-C-2025-05-25-20-21-21.jpg"
+           alt="Imagem Aviator"
+           class="swing w-full rounded-xl shadow-2xl border-4 border-white" />
+    </a>
+
+    <div class="bg-black/40 backdrop-blur rounded-xl p-6 space-y-4">
+      <h2 class="text-2xl font-bold text-yellow-400">1º Passo: Crie sua Conta Oficial</h2>
+      <p class="text-base leading-relaxed">
+        Para que o robô funcione corretamente e possa prever os resultados com alta precisão (99%), é necessário
+        que você crie uma conta oficial na plataforma. Após o cadastro, realize o seu primeiro <strong>depósito mínimo de 50Mt</strong>
+        para que o sistema possa ativar seu número automaticamente e liberar o funcionamento completo do robô.
+        Após isso, volte aqui para baixar o aplicativo do bot.
+      </p>
+      <a href="https://media1.placard.co.mz/redirect.aspx?pid=5413&bid=1690" target="_blank"
+         class="pulse inline-block bg-yellow-500 hover:bg-yellow-600 px-6 py-3 rounded-xl text-xl font-semibold shadow-lg transition">
+        Registrar Agora
+      </a>
+
+      <div id="registro-alerta" class="mt-4 bg-red-600 text-white font-bold rounded-xl py-3 text-lg shadow-lg animate-pulse">
+        🚨 <span id="contador">278</span> pessoas estão se registrando agora!
+      </div>
+    </div>
+
+    <div class="bg-black/40 backdrop-blur rounded-xl p-6 space-y-4">
+      <h2 class="text-2xl font-bold text-purple-400">2º Passo: Baixe o Bot Aviator</h2>
+      <p class="text-base leading-relaxed">
+        Após criar sua conta oficial e efetuar o primeiro depósito, clique no botão abaixo para baixar o robô já pronto,
+        configurado para prever os padrões do Aviator automaticamente.
+      </p>
+      <a href="download.html"
+         class="inline-block bg-purple-600 hover:bg-purple-700 px-6 py-3 rounded-xl text-xl font-semibold shadow-lg transition">
+        Baixar Bot APK
+      </a>
+    </div>
+  </div>
+
+  <script>
+    const contador = document.getElementById("contador");
+    let valor = 278;
+    setInterval(() => {
+      const delta = Math.floor(Math.random() * 30 + 20) * (Math.random() < 0.5 ? -1 : 1);
+      valor += delta;
+      if (valor < 200) valor = 250 + Math.floor(Math.random() * 20);
+      contador.textContent = valor;
+    }, 3500);
+  </script>
+</body>
+</html>
